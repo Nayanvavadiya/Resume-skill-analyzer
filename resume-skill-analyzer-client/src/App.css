@@ -1,43 +1,16 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.container {
-  width: 400px;
-  margin: 40px auto;
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-}
-
-h1 {
-  text-align: center;
-}
-
-.form input,
-.form select,
-.form button {
-  width: 100%;
-  margin: 10px 0;
-  padding: 8px;
-}
-
-button {
-  background: #4caf50;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #45a049;
-}
-
-.result {
-  margin-top: 20px;
-}
-
-.missing {
-  color: red;
+html, body, #root {
+  min-height: 100%;
 }

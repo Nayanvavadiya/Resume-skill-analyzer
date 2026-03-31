@@ -1,13 +1,19 @@
 const express = require("express");
-const multer = require("multer");
-const { uploadResume } = require("../controllers/resumeController");
-
 const router = express.Router();
+const upload = require("../utils/multerConfig");
+const { 
+    analyzeText, 
+    analyzeFiles, 
+    getResumes, 
+    extractSkillsFromResume 
+} = require("../controllers/resumeController");
 
-const upload = multer({
-    dest: "uploads/",
-});
+// Analysis routes
+router.post("/analyze", analyzeText);
+router.post("/analyze-files", upload.array("resumes"), analyzeFiles);
 
-router.post("/upload", upload.single("resume"), uploadResume);
+// New Dummy Data & Skill Extraction routes
+router.get("/", getResumes);
+router.get("/extract-skills/:id", extractSkillsFromResume);
 
 module.exports = router;

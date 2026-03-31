@@ -1,90 +1,143 @@
+const resumeService = require("../services/resumeService");
 const extractTextFromPDF = require("../utils/extractText");
-const extractCandidateInfo = require("../utils/aiSkillExtractor");
-const jobRoles = require("../models/JobRole");
 
-/**
- * Normalize skill names to handle variations like:
- * React vs React js
- * Nodejs vs Node.js
- * Mongo DB vs MongoDB
- */
-const normalizeSkill = (skill) => {
-    return skill
-        .toLowerCase()
-        .replace(/\s+/g, "")
-        .replace(/\./g, "")
-        .replace(/-/g, "");
-};
-
-const uploadResume = async (req, res) => {
+const analyzeText = async (req, res) => {
     try {
-        if (!req.file) {
-            return res.status(400).json({ message: "No resume uploaded" });
+        const { resumes, jobRole, experienceLevel } = req.body;
+        const useDummy = process.env.USE_DUMMY_DATA === "true";
+
+        let resumesToAnalyze = [];
+
+        if (useDummy) {
+            // In dummy mode, use our 5 sample resumes regardless of input
+            resumesToAnalyze = resumeService.getDummyResumes();
+        } else {
+            if (!resumes || !Array.isArray(resumes) || resumes.length === 0) {
+                return res.status(400).json({ message: "No resumes provided" });
+            }
+            resumesToAnalyze = resumes;
         }
 
-        const { jobRole } = req.body;
-
-        if (!jobRole || !jobRoles[jobRole]) {
-            return res.status(400).json({ message: "Invalid or missing job role" });
+        if (!jobRole) {
+            return res.status(400).json({ message: "Job role is required" });
         }
 
-        // 1️⃣ Extract resume text
-        const resumeText = await extractTextFromPDF(req.file.path);
-
-        // 2️⃣ AI extraction (name + skills)
-        const { name, skills } = await extractCandidateInfo(resumeText);
-
-        const requiredSkills = jobRoles[jobRole];
-
-        // 3️⃣ Normalize extracted skills
-        const normalizedExtracted = skills.map((skill) => ({
-            original: skill,
-            normalized: normalizeSkill(skill),
-        }));
-
-        // 4️⃣ Normalize required skills
-        const normalizedRequired = requiredSkills.map((skill) => ({
-            original: skill,
-            normalized: normalizeSkill(skill),
-        }));
-
-        // 5️⃣ Match skills (FIXED LOGIC)
-        const matchedSkills = normalizedRequired
-            .filter((reqSkill) =>
-                normalizedExtracted.some((extSkill) =>
-                    extSkill.normalized.includes(reqSkill.normalized)
-                )
-            )
-            .map((skill) => skill.original);
-
-        const missingSkills = normalizedRequired
-            .filter(
-                (reqSkill) =>
-                    !normalizedExtracted.some((extSkill) =>
-                        extSkill.normalized.includes(reqSkill.normalized)
-                    )
-            )
-            .map((skill) => skill.original);
-
-        // 6️⃣ Match percentage
-        const matchPercentage = Math.round(
-            (matchedSkills.length / requiredSkills.length) * 100
+        const results = await Promise.all(
+            resumesToAnalyze.map(async (resume, index) => {
+                try {
+                    // analyzeResumeData handles both string text and dummy objects
+                    const analysis = await resumeService.analyzeResumeData(resume, jobRole, experienceLevel);
+                    return {
+                        id: index + 1,
+                        ...analysis
+                    };
+                } catch (err) {
+                    console.error(`Error analyzing resume #${index + 1}:`, err);
+                    return {
+                        id: index + 1,
+                        candidateName: typeof resume === 'object' ? resume.name : `Candidate #${index + 1}`,
+                        error: "Failed to analyze this resume",
+                        matchPercentage: 0
+                    };
+                }
+            })
         );
 
-        // 7️⃣ Final response
+        const rankedResults = results.sort((a, b) => b.matchPercentage - a.matchPercentage);
+
         res.status(200).json({
-            message: "Resume analyzed successfully",
-            candidateName: name,
-            jobRole,
-            matchPercentage,
-            matchedSkills,
-            missingSkills,
+            message: useDummy ? "Analysis performed using dummy data (Offline Mode)" : "Resumes analyzed and ranked successfully",
+            results: rankedResults,
+            mode: useDummy ? "offline" : "live"
         });
 
     } catch (error) {
-        console.error("Resume Analysis Error:", error.message);
-        res.status(500).json({ message: "Resume analysis failed" });
+        console.error("Multi-Resume Analysis Error:", error.stack || error.message);
+        res.status(500).json({ message: error.message || "Analysis failed" });
     }
 };
 
-module.exports = { uploadResume };
+const analyzeFiles = async (req, res) => {
+    try {
+        const { jobRole, experienceLevel } = req.body;
+        const useDummy = process.env.USE_DUMMY_DATA === "true";
+
+        if (useDummy) {
+            // Redirect to analyzeText logic for dummy data
+            return analyzeText(req, res);
+        }
+
+        const files = req.files;
+        if (!files || !Array.isArray(files) || files.length === 0) {
+            return res.status(400).json({ message: "No resume files provided" });
+        }
+
+        const results = await Promise.all(
+            files.map(async (file, index) => {
+                try {
+                    const resumeText = await extractTextFromPDF(file.path);
+                    const analysis = await resumeService.analyzeResumeData(resumeText, jobRole, experienceLevel);
+                    return {
+                        id: index + 1,
+                        candidateName: analysis.candidateName || file.originalname,
+                        ...analysis
+                    };
+                } catch (err) {
+                    console.error(`Error analyzing file ${file.originalname}:`, err);
+                    return {
+                        id: index + 1,
+                        candidateName: file.originalname,
+                        error: "Failed to analyze this resume file",
+                        matchPercentage: 0
+                    };
+                }
+            })
+        );
+
+        const rankedResults = results.sort((a, b) => b.matchPercentage - a.matchPercentage);
+
+        res.status(200).json({
+            message: "Resume files analyzed and ranked successfully",
+            results: rankedResults,
+        });
+
+    } catch (error) {
+        console.error("Multi-Resume File Analysis Error:", error.stack || error.message);
+        res.status(500).json({ message: error.message || "Analysis failed" });
+    }
+};
+
+const getResumes = (req, res) => {
+    try {
+        const dummyResumes = resumeService.getDummyResumes();
+        res.status(200).json(dummyResumes);
+    } catch (error) {
+        res.status(500).json({ message: "Failed to fetch dummy resumes" });
+    }
+};
+
+const extractSkillsFromResume = (req, res) => {
+    try {
+        const { id } = req.params;
+        const resume = resumeService.getDummyResumeById(id);
+        
+        if (!resume) {
+            return res.status(404).json({ message: "Resume not found" });
+        }
+
+        const skills = resumeService.extractSkills(resume);
+        res.status(200).json({
+            candidateName: resume.name,
+            skills: skills
+        });
+    } catch (error) {
+        res.status(500).json({ message: "Skill extraction failed" });
+    }
+};
+
+module.exports = { 
+    analyzeText, 
+    analyzeFiles, 
+    getResumes, 
+    extractSkillsFromResume 
+};

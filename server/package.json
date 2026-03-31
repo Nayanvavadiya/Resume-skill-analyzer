@@ -2,8 +2,10 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -17,7 +19,6 @@
     "express": "^5.2.1",
     "mongoose": "^9.1.4",
     "multer": "^2.0.2",
-    "openai": "^6.16.0",
     "pdf-parse": "^1.1.1"
   }
 }
