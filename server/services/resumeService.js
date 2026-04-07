@@ -39,17 +39,29 @@ const analyzeResumeData = async (resumeTextOrObject, jobRole, experienceLevel) =
         }
 
         let name, extractedSkills;
+        let isFallback = false;
 
-        if (typeof resumeTextOrObject === 'object') {
-            // Dummy data path
-            name = resumeTextOrObject.name;
-            extractedSkills = resumeTextOrObject.skills;
+        if (typeof resumeTextOrObject === 'object' || process.env.USE_DUMMY_DATA === 'true') {
+            // Dummy data path or forced dummy mode
+            const dummySource = typeof resumeTextOrObject === 'object' ? resumeTextOrObject : resumes[Math.floor(Math.random() * resumes.length)];
+            name = dummySource.name;
+            extractedSkills = dummySource.skills;
+            if (process.env.USE_DUMMY_DATA === 'true') isFallback = true;
         } else {
-            // Live AI path (to be implemented/integrated)
-            const extractCandidateInfo = require("../utils/aiSkillExtractor");
-            const result = await extractCandidateInfo(resumeTextOrObject);
-            name = result.name;
-            extractedSkills = result.skills;
+            try {
+                // Live AI path
+                const extractCandidateInfo = require("../utils/aiSkillExtractor");
+                const result = await extractCandidateInfo(resumeTextOrObject);
+                name = result.name;
+                extractedSkills = result.skills;
+            } catch (aiError) {
+                console.error("AI Extraction failed, falling back to dummy data:", aiError.message);
+                // Pick a random dummy resume as fallback
+                const randomDummy = resumes[Math.floor(Math.random() * resumes.length)];
+                name = randomDummy.name;
+                extractedSkills = randomDummy.skills;
+                isFallback = true;
+            }
         }
 
         const normalizedExtracted = extractedSkills.map((skill) => ({
@@ -89,7 +101,8 @@ const analyzeResumeData = async (resumeTextOrObject, jobRole, experienceLevel) =
             matchedSkills,
             missingSkills,
             jobRole,
-            experienceLevel
+            experienceLevel,
+            isFallback
         };
     } catch (error) {
         console.error("Analysis Service Error:", error.message);

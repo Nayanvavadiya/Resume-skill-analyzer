@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const dotenv = require("dotenv");
+const mongoose = require("mongoose");
+
 
 const envPath = path.resolve(__dirname, ".env");
 console.log(`Attempting to load .env from: ${envPath}`);
@@ -13,18 +15,34 @@ if (envResult.error) {
     console.log(`.env loaded successfully from ${envPath}. Keys found:`, Object.keys(envResult.parsed || {}));
 }
 
+// Connect to MongoDB
+if (process.env.MONGO_URI) {
+    mongoose.connect(process.env.MONGO_URI)
+        .then(() => console.log(`MongoDB Connected: ${mongoose.connection.host}`))
+        .catch((error) => {
+            console.error(`MongoDB connection error: ${error.message}`);
+            // Optionally process.exit(1);
+        });
+} else {
+    console.warn("WARNING: MONGO_URI is not defined in the environment. Mongoose will not connect.");
+}
+
+
 const resumeRoutes = require("./routes/resumeRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.get("/", (req, res) => {
     res.send("Resume Skill Analyzer Backend Running");
 });
 
 app.use("/api/resume", resumeRoutes);
+app.use("/api/auth", authRoutes);
 
 // Generic error handler to ensure JSON responses on unexpected errors
 app.use((err, req, res, next) => {

@@ -2,7 +2,8 @@
 .signup-container {
   min-height: 100vh;
   display: flex;
-  background-color: var(--bg-dark); /* Using root variable or deep navy */
+  background-color: var(--bg-dark);
+  /* Using root variable or deep navy */
   color: #f8fafc;
   font-family: 'Outfit', sans-serif;
 }
@@ -67,6 +68,7 @@
   line-height: 1.6;
   max-width: 460px;
   margin-bottom: 3rem;
+  margin-right: 120px;
 }
 
 .feature-list {
@@ -121,7 +123,8 @@
   justify-content: center;
   align-items: center;
   padding: 2rem;
-  background-color: var(--bg-dark); /* Consistently dark */
+  background-color: var(--bg-dark);
+  /* Consistently dark */
 }
 
 .form-card-wide {
@@ -377,18 +380,18 @@
   .signup-container {
     flex-direction: column;
   }
-  
+
   .signup-hero {
     max-width: 100%;
     padding: 3rem 2rem;
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
-  
+
   .hero-headline {
     font-size: 2.5rem;
   }
-  
+
   .signup-form-section {
     padding: 3rem 2rem;
   }

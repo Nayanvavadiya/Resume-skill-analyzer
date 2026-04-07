@@ -23,7 +23,7 @@ function AnalyzerPage() {
     setSelectedFiles((prev) => prev.filter((_, index) => index !== indexToRemove));
   };
 
-  const OFFLINE_MODE = true; // Use local dummy data and bypass API
+  const OFFLINE_MODE = false; // Use real backend API
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -67,7 +67,7 @@ function AnalyzerPage() {
           results: mockResults,
           mode: "offline"
         };
-        
+
         navigate("/results", { state: { result: mockData } });
         return; // exit early, finally block will still reset loading
       }
@@ -79,8 +79,8 @@ function AnalyzerPage() {
         formData.append("resumes", file);
       });
 
-      // Using port 5001 as specified in server .env
-      const response = await fetch("http://localhost:5001/api/resume/analyze-files", {
+      // Using port 5000 as specified in server .env
+      const response = await fetch("http://localhost:5000/api/resume/analyze-files", {
         method: "POST",
         body: formData
       });
@@ -138,8 +138,16 @@ function AnalyzerPage() {
                   <option value="Frontend Developer">Frontend Developer</option>
                   <option value="Backend Developer">Backend Developer</option>
                   <option value="FullStack Developer">FullStack Developer</option>
-                  <option value="UI/UX Designer">UI/UX Designer</option>
+                  <option value="Mobile Developer">Mobile Developer</option>
+                  <option value="DevOps Engineer">DevOps Engineer</option>
+                  <option value="QA Engineer">QA Engineer</option>
                   <option value="Data Scientist">Data Scientist</option>
+                  <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+                  <option value="Database Administrator">Database Administrator</option>
+                  <option value="UI/UX Designer">UI/UX Designer</option>
+                  <option value="Product Manager">Product Manager</option>
+                  <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                  <option value="Cloud Engineer">Cloud Engineer</option>
                 </select>
               </div>
             </div>

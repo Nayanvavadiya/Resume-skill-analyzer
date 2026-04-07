@@ -44,11 +44,14 @@ const analyzeText = async (req, res) => {
         );
 
         const rankedResults = results.sort((a, b) => b.matchPercentage - a.matchPercentage);
+        const anyFallback = results.some(r => r.isFallback);
 
         res.status(200).json({
-            message: useDummy ? "Analysis performed using dummy data (Offline Mode)" : "Resumes analyzed and ranked successfully",
+            message: anyFallback 
+                ? "Using fallback analysis (API unavailable)" 
+                : (useDummy ? "Analysis performed using dummy data (Offline Mode)" : "Resumes analyzed and ranked successfully"),
             results: rankedResults,
-            mode: useDummy ? "offline" : "live"
+            mode: anyFallback ? "fallback" : (useDummy ? "offline" : "live")
         });
 
     } catch (error) {
@@ -80,6 +83,7 @@ const analyzeFiles = async (req, res) => {
                     return {
                         id: index + 1,
                         candidateName: analysis.candidateName || file.originalname,
+                        fileUrl: `http://localhost:5000/uploads/${file.filename}`,
                         ...analysis
                     };
                 } catch (err) {
@@ -95,10 +99,14 @@ const analyzeFiles = async (req, res) => {
         );
 
         const rankedResults = results.sort((a, b) => b.matchPercentage - a.matchPercentage);
+        const anyFallback = results.some(r => r.isFallback);
 
         res.status(200).json({
-            message: "Resume files analyzed and ranked successfully",
+            message: anyFallback 
+                ? "Using fallback analysis (API unavailable)" 
+                : "Resume files analyzed and ranked successfully",
             results: rankedResults,
+            mode: anyFallback ? "fallback" : "live"
         });
 
     } catch (error) {

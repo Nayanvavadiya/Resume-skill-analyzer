@@ -8,7 +8,7 @@ function Navigation() {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <Link to="/" className="nav-logo">
+        <Link to="/home" className="nav-logo">
           <div className="logo-icon-wrapper">
             <span className="logo-icon">🧠</span>
           </div>
@@ -17,7 +17,7 @@ function Navigation() {
         <div className="nav-links-wrapper">
           <ul className="nav-menu">
             <li className="nav-item">
-              <Link to="/" className={`nav-link ${location.pathname === "/" ? "active" : ""}`}>
+              <Link to="/home" className={`nav-link ${location.pathname === "/home" ? "active" : ""}`}>
                 Home
               </Link>
             </li>
@@ -32,8 +32,8 @@ function Navigation() {
           <Link to="/analyzer" className="btn-get-started">
             Get Started <span className="arrow-icon">›</span>
           </Link>
-          <Link to="/login" className="btn-sign-in">
-            <span className="sign-in-icon"></span> Sign In
+          <Link to="/" className="btn-sign-in">
+            <span className="sign-in-icon"></span> Sign Out
           </Link>
         </div>
       </div>

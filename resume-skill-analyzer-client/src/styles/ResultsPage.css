@@ -14,6 +14,41 @@
   margin-bottom: 2rem;
 }
 
+.fallback-warning-banner {
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-left: 4px solid #f59e0b;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 0.95rem;
+  animation: slideInDown 0.5s ease-out;
+}
+
+.fallback-warning-banner svg {
+  flex-shrink: 0;
+  color: #f59e0b;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .results-title {
   font-size: 2.5rem;
   font-weight: 800;
@@ -86,104 +121,262 @@
 }
 
 .results-table th {
-  padding: 1.25rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.8);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  padding: 1.5rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.01);
   white-space: nowrap;
 }
 
 .results-table td {
-  padding: 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  vertical-align: top;
-  line-height: 1.5;
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  vertical-align: middle;
 }
 
-.result-row:hover {
-  background-color: rgba(255, 255, 255, 0.015);
+/* Profile Column */
+.profile-cell {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .candidate-name-text {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 1.05rem;
   color: #fff;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
-.experience-text {
+.verified-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rank-ident-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rank-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.rank-label.rank-gold {
+  background: rgba(234, 179, 8, 0.15);
+  color: #fde047;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.2);
+}
+
+.rank-label.rank-silver {
+  background: rgba(148, 163, 184, 0.15);
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow: 0 0 10px rgba(148, 163, 184, 0.1);
+}
+
+.rank-label.rank-bronze {
+  background: rgba(180, 83, 9, 0.15);
+  color: #fdba74;
+  border: 1px solid rgba(180, 83, 9, 0.4);
+  box-shadow: 0 0 10px rgba(180, 83, 9, 0.1);
+}
+
+/* Relevance Column */
+.relevance-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 180px;
+}
+
+.progress-container {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4f46e5;
+  border-radius: 999px;
+  transition: width 0.8s ease-out;
+}
+
+.relevance-percent {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #6366f1;
+  min-width: 45px;
+}
+
+/* Skills Tags */
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.skill-tag.asset {
+  background: rgba(34, 197, 94, 0.1);
+  color: #4ade80;
+}
+
+.skill-tag.gap {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+.skill-tag.other {
+  background: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+}
+
+.other-skills-text {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+  display: block;
+  max-width: 250px;
 }
 
-.match-percent-text {
-  font-weight: 700;
-  font-size: 0.95rem;
+.no-skills {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
+/* Storage Column */
+.storage-header {
+  text-align: center !important;
+}
+
+.storage-column {
+  text-align: center;
+}
+
+.view-resume-icon-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.view-resume-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
-}
-
-.skills-text {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.skills-text.missing {
-  color: #ef4444;
-  /* red */
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Ranking Highlights */
 .result-row.rank-gold {
-  background: rgba(255, 215, 0, 0.12);
-  border-left: 4px solid #ffd700;
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.05) 0%, rgba(30, 41, 59, 0.02) 100%);
+  border-left: 4px solid #eab308;
 }
 
-.result-row.rank-gold td,
-.result-row.rank-gold .skills-text {
-  font-weight: 500;
+.result-row.rank-gold .avatar {
+  background: linear-gradient(135deg, #fef08a, #eab308);
+  color: #713f12;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.3);
 }
 
-.result-row.rank-gold .candidate-name-text {
-  color: #ffd700;
-  font-weight: 800;
-  text-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+.result-row.rank-gold .relevance-percent {
+  color: #eab308;
 }
 
-.result-row.rank-gold .match-percent-text {
-  color: #ffd700;
-  font-weight: 800;
-  text-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+.result-row.rank-gold .progress-fill {
+  background: linear-gradient(90deg, #fde047, #eab308);
 }
 
 .result-row.rank-silver {
-  background: rgba(192, 192, 192, 0.08);
-  border-left: 4px solid #e2e8f0;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.05) 0%, rgba(30, 41, 59, 0.02) 100%);
+  border-left: 4px solid #94a3b8;
 }
 
-.result-row.rank-silver td,
-.result-row.rank-silver .skills-text {
-  font-weight: 500;
+.result-row.rank-silver .avatar {
+  background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+  color: #1e293b;
+  box-shadow: 0 0 15px rgba(148, 163, 184, 0.2);
 }
 
-.result-row.rank-silver .candidate-name-text {
-  color: #f8fafc;
-  font-weight: 700;
+.result-row.rank-silver .relevance-percent {
+  color: #94a3b8;
+}
+
+.result-row.rank-silver .progress-fill {
+  background: linear-gradient(90deg, #cbd5e1, #94a3b8);
 }
 
 .result-row.rank-bronze {
-  background: rgba(205, 127, 50, 0.08);
-  border-left: 4px solid #d97706;
+  background: linear-gradient(90deg, rgba(180, 83, 9, 0.05) 0%, rgba(30, 41, 59, 0.02) 100%);
+  border-left: 4px solid #b45309;
 }
 
-.result-row.rank-bronze td,
-.result-row.rank-bronze .skills-text {
-  font-weight: 500;
+.result-row.rank-bronze .avatar {
+  background: linear-gradient(135deg, #fed7aa, #b45309);
+  color: #451a03;
+  box-shadow: 0 0 15px rgba(180, 83, 9, 0.2);
 }
 
-.result-row.rank-bronze .candidate-name-text {
-  color: #fbbf24;
-  font-weight: 700;
+.result-row.rank-bronze .relevance-percent {
+  color: #b45309;
+}
+
+.result-row.rank-bronze .progress-fill {
+  background: linear-gradient(90deg, #fbbf24, #b45309);
 }
 
 .empty-state-view {

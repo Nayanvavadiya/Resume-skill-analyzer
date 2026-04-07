@@ -125,6 +125,11 @@
   box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
 }
 
+.select-box select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
 .count-tag {
   background: rgba(59, 130, 246, 0.15);
   color: var(--primary-blue);
