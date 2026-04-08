@@ -252,4 +252,3 @@ All 13 system test cases passed:
 ---
 
 
-<p align="center">Made with ❤️ by Team ResumeAI · © 2026 ResumeAI. All rights reserved.</p>
