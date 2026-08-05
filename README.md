@@ -37,7 +37,7 @@ The AI engine is powered by the **Gemini API (gemini-pro)**, which parses resume
 ### 🔐 Authentication
 - Email + Password login with **Email OTP Verification** (6-digit code, 10-min expiry)
 - **Google OAuth** and **GitHub OAuth** sign-in
-- Secure session management via Supabase Auth with row-level security
+- Secure session management via SuperBase Auth with row-level security
 
 ### 🧠 AI Resume Analysis
 - Upload one or multiple resumes in **PDF or DOCX** format
@@ -65,7 +65,7 @@ The AI engine is powered by the **Gemini API (gemini-pro)**, which parses resume
 | Frontend | React 18, TypeScript, Tailwind CSS, Vite |
 | Backend | Node.js, Express.js |
 | AI Engine | Google Gemini API (`gemini-pro`) |
-| Authentication | Supabase Auth (Email OTP, Google OAuth, GitHub OAuth) |
+| Authentication | SuperBase Auth (Email OTP, Google OAuth, GitHub OAuth) |
 | Database | MongoDB |
 | PDF Export | Client-side PDF generation |
 | Deployment | Coming soon |
@@ -95,7 +95,7 @@ The AI engine is powered by the **Gemini API (gemini-pro)**, which parses resume
 - Node.js v18+
 - npm or yarn
 - MongoDB (local or MongoDB Atlas)
-- Supabase account (for authentication)
+- SuperBase account (for authentication)
 - Google Gemini API key
 
 ### Installation
@@ -124,9 +124,9 @@ The app will run at `http://localhost:5173`
 Create a `.env` file in the root directory and add the following:
 
 ```env
-# Supabase (Authentication)
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+# SuperBase (Authentication)
+VITE_SuperBase_URL=your_SuperBase_project_url
+VITE_SuperBase_ANON_KEY=your_SuperBase_anon_key
 
 # MongoDB
 MONGODB_URI=mongodb://localhost:27017/resumeai
@@ -152,7 +152,7 @@ Resume-skill-analyzer/
 │   ├── api/
 │   │   └── api.js          # Axios instance + API call functions
 │   ├── services/
-│   │   └── otpService.js   # Supabase OTP send/verify handlers
+│   │   └── otpService.js   # SuperBase OTP send/verify handlers
 │   ├── lib/
 │   │   └── db.js           # MongoDB connection (Mongoose)
 │   └── App.tsx
@@ -173,7 +173,7 @@ Resume-skill-analyzer/
 ## 🔄 How It Works
 
 ```
-1. Recruiter registers → Supabase sends 6-digit OTP to email
+1. Recruiter registers → SuperBase sends 6-digit OTP to email
 2. Recruiter verifies OTP → Session token issued
 3. Recruiter selects job role (e.g. "Frontend Developer")
 4. Recruiter uploads candidate resumes (PDF / DOCX)
